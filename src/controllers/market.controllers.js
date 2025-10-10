@@ -175,7 +175,7 @@ export const postProductos = async (req, res) => {
   
       // Actualizar el producto en la base de datos
       const [result] = await pool.query(
-        "UPDATE productos SET titulo = ?, descripcion = ?, tipo = ?, enlace = ?, imagen = ? WHERE id = ?",
+        "UPDATE Recursos SET titulo = ?, descripcion = ?, tipo = ?, enlace = ?, imagen = ? WHERE id = ?",
         [titulo, descripcion, tipo, enlace, imagen, id]
       );
   
