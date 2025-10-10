@@ -112,7 +112,7 @@ export const postUsuarios = async (req, res) => {
   export const getProductosId=async(req,res)=>{
     try{
       const { id } = req.params; // Obtener el ID del producto desde los parámetros de la URL
-      const [rows] = await pool.query("SELECT * FROM recursos where id=?",[id]);
+      const [rows] = await pool.query("SELECT * FROM Recursos where id=?",[id]);
       if (rows.length <= 0) {
         return res.status(404).json({ message: "No hay recursos registrados" });
       }
