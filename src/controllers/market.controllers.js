@@ -124,9 +124,9 @@ export const postUsuarios = async (req, res) => {
 
   export const postProductos_version_001=async(req,res)=>{
     try {
-      const { titulo, descripcion, tipo, enlace, imagen  } = req.body; 
-      const [rows] = await pool.query("INSERT INTO Recursos (titulo,descripcion,tipo,enlace,imagen) VALUES (?,?,?,?,?,?)", [
-        titulo, descripcion, tipo, enlace, imagen
+      const { id ,titulo, descripcion, tipo, enlace, imagen  } = req.body; 
+      const [rows] = await pool.query("INSERT INTO Recursos (id,titulo,descripcion,tipo,enlace,imagen) VALUES (?,?,?,?,?,?)", [
+        id ,titulo, descripcion, tipo, enlace, imagen
       ]);
       if (rows.length <= 0) {
         return res.status(404).json({ message: "No se ingreso el recurso" });
@@ -150,7 +150,7 @@ export const postProductos = async (req, res) => {
 
     // 3. Insertamos el nuevo producto con el ID incrementado
     const [insertResult] = await pool.query(
-      "INSERT INTO Recursos (id, titulo, descripcion, tipo, enlace, imagen) VALUES (?, ?, ?, ?, ?, ?, ?)", 
+      "INSERT INTO Recursos (id, titulo, descripcion, tipo, enlace, imagen) VALUES (?, ?, ?, ?, ?, ?)", 
       [id, titulo, descripcion, tipo, enlace, imagen]
     );
 
