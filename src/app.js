@@ -1,11 +1,6 @@
 import express from 'express';
 import marketRoutes from './routes/market.routes.js'
 const express = require('express');
-const cors = require('cors'); // 1. Importa el módulo CORS
-
-// 2. Habilita CORS para todas las rutas y todos los orígenes
-// Esto permite que tu app de Expo y Postman puedan acceder.
-app.use(cors()); 
 
 const app=express()
 
