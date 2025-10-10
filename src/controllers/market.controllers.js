@@ -94,12 +94,14 @@ export const postUsuarios = async (req, res) => {
       return res.status(500).json({ message: 'Algo salió mal' });
     }
   };
-  
+
+//Productos
+
   export const getProductos=async(req,res)=>{
     try{
-      const [rows] = await pool.query("SELECT * FROM productos");
+      const [rows] = await pool.query("SELECT * FROM Recursos");
       if (rows.length <= 0) {
-        return res.status(404).json({ message: "No hay productos registrados" });
+        return res.status(404).json({ message: "No hay recursos registrados" });
       }
       res.json({ productos: rows });
     }catch(error){
@@ -110,9 +112,9 @@ export const postUsuarios = async (req, res) => {
   export const getProductosId=async(req,res)=>{
     try{
       const { id } = req.params; // Obtener el ID del producto desde los parámetros de la URL
-      const [rows] = await pool.query("SELECT * FROM productos where id=?",[id]);
+      const [rows] = await pool.query("SELECT * FROM recursos where id=?",[id]);
       if (rows.length <= 0) {
-        return res.status(404).json({ message: "No hay productos registrados" });
+        return res.status(404).json({ message: "No hay recursos registrados" });
       }
       res.json({ productos: rows });
     }catch(error){
@@ -122,14 +124,14 @@ export const postUsuarios = async (req, res) => {
 
   export const postProductos_version_001=async(req,res)=>{
     try {
-      const { name, description, price_cost, price_sale,quantity,image } = req.body; 
-      const [rows] = await pool.query("INSERT INTO productos (nombre,descripcion,precio_costo,precio_venta,cantidad,fotografia) VALUES (?,?,?,?,?,?)", [
-        name, description, price_cost, price_sale,quantity,image
+      const { titulo, descripcion, tipo, enlace, imagen  } = req.body; 
+      const [rows] = await pool.query("INSERT INTO Recursos (titulo,descripcion,tipo,enlace,imagen) VALUES (?,?,?,?,?,?)", [
+        titulo, descripcion, tipo, enlace, imagen
       ]);
       if (rows.length <= 0) {
-        return res.status(404).json({ message: "No se ingreso el producto" });
+        return res.status(404).json({ message: "No se ingreso el recurso" });
       }
-      res.json({ message: "Producto Agregado" });
+      res.json({ message: "Recurso Agregado" });
     } catch (error) {
       return res.status(500).json({ message: 'Algo salio mal'});
     }
@@ -137,10 +139,10 @@ export const postUsuarios = async (req, res) => {
 
 export const postProductos = async (req, res) => {
   try {
-    const { name, description, price_cost, price_sale, quantity, image } = req.body;
+    const { titulo, descripcion, tipo, enlace, imagen } = req.body;
 
     // 1. Consultamos el último ID en la base de datos
-    const [result] = await pool.query("SELECT MAX(id) AS last_id FROM productos");
+    const [result] = await pool.query("SELECT MAX(id) AS last_id FROM Recursos");
 
     // 2. Obtenemos el último ID y lo incrementamos
     const lastId = result[0].last_id || 0; // Si no hay productos, el último ID será 0
@@ -148,15 +150,15 @@ export const postProductos = async (req, res) => {
 
     // 3. Insertamos el nuevo producto con el ID incrementado
     const [insertResult] = await pool.query(
-      "INSERT INTO productos (id, nombre, descripcion, precio_costo, precio_venta, cantidad, fotografia) VALUES (?, ?, ?, ?, ?, ?, ?)", 
-      [newId, name, description, price_cost, price_sale, quantity, image]
+      "INSERT INTO Recursos (id, titulo, descripcion, tipo, enlace, imagen) VALUES (?, ?, ?, ?, ?, ?, ?)", 
+      [id, titulo, descripcion, tipo, enlace, imagen]
     );
 
     // 4. Verificamos si la inserción fue exitosa
     if (insertResult.affectedRows > 0) {
-      res.json({ message: "Producto Agregado", id: newId });
+      res.json({ message: "Recurso Agregado", id: newId });
     } else {
-      res.status(404).json({ message: "No se ingresó el producto" });
+      res.status(404).json({ message: "No se ingresó el Recurso" });
     }
 
   } catch (error) {
@@ -169,19 +171,19 @@ export const postProductos = async (req, res) => {
   export const putProductos = async (req, res) => {
     try {
       const { id } = req.params; // Obtener el ID del producto desde los parámetros de la URL
-      const { name, description, price_cost, price_sale, quantity, image } = req.body;
+      const { titulo, descripcion, tipo, enlace, imagen } = req.body;
   
       // Actualizar el producto en la base de datos
       const [result] = await pool.query(
-        "UPDATE productos SET nombre = ?, descripcion = ?, precio_costo = ?, precio_venta = ?, cantidad = ?, fotografia = ? WHERE id = ?",
-        [name, description, price_cost, price_sale, quantity, image, id]
+        "UPDATE productos SET titulo = ?, descripcion = ?, tipo = ?, enlace = ?, imagen = ? WHERE id = ?",
+        [titulo, descripcion, tipo, enlace, imagen, id]
       );
   
       // Verificar si se actualizó algún registro
       if (result.affectedRows === 0) {
-        return res.status(404).json({ message: "Producto no encontrado" });
+        return res.status(404).json({ message: "Recurso no encontrado" });
       }
-      res.json({ message: "Producto actualizado" });
+      res.json({ message: "Recurso actualizado" });
     } catch (error) {
       return res.status(500).json({ message: 'Algo salió mal' });
     }
@@ -193,13 +195,13 @@ export const postProductos = async (req, res) => {
       const { id } = req.params; // Obtener el ID del producto desde los parámetros de la URL
   
       // Eliminar el producto de la base de datos
-      const [result] = await pool.query("DELETE FROM productos WHERE id = ?", [id]);
+      const [result] = await pool.query("DELETE FROM Recursos WHERE id = ?", [id]);
   
       // Verificar si se eliminó algún registro
       if (result.affectedRows === 0) {
-        return res.status(404).json({ message: "Producto no encontrado" });
+        return res.status(404).json({ message: "Recurso no encontrado" });
       }
-      res.json({ message: "Producto eliminado" });
+      res.json({ message: "Recurso eliminado" });
     } catch (error) {
       return res.status(500).json({ message: 'Algo salió mal' });
     }
