@@ -151,7 +151,7 @@ export const postProductos = async (req, res) => {
     // 3. Insertamos el nuevo producto con el ID incrementado
     const [insertResult] = await pool.query(
       "INSERT INTO Recursos (id, titulo, descripcion, tipo, enlace, imagen) VALUES (?, ?, ?, ?, ?, ?)", 
-      [id, titulo, descripcion, tipo, enlace, imagen]
+      [newId, titulo, descripcion, tipo, enlace, imagen]
     );
 
     // 4. Verificamos si la inserción fue exitosa
