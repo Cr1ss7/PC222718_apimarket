@@ -97,7 +97,7 @@ export const postUsuarios = async (req, res) => {
 
 //Productos
 
-  export const getRecursos=async(req,res)=>{
+  export const getProductos=async(req,res)=>{
     try{
       const [rows] = await pool.query("SELECT * FROM Recursos");
       if (rows.length <= 0) {
