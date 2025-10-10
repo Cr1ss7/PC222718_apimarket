@@ -1,10 +1,5 @@
 import express from 'express';
 import marketRoutes from './routes/market.routes.js'
-const cors = require('cors'); // 1. Importa CORS
-
-// 2. Úsalo antes de tus rutas
-// Opción 1: Permitir acceso desde CUALQUIER origen (para desarrollo/pruebas)
-app.use(cors()); 
 
 const app=express()
 
